@@ -4,6 +4,8 @@ I put these scripts together with help from ChatGPT to make it easier to install
 
 ## Which WS program do I install?
 
+| If you want… | Run this installer |
+| --- | --- |
 | **Official WSJT-X** | [install_wsjtx-official.sh](scripts/install_wsjtx-official.sh) follows the WSJT-X project's latest full release. It tries the Linux AppImage first. If ETC can't load the libraries it needs, the script builds the same release from source. |
 | **WS – Digital Mode Suite** | [install_ws-suite.sh](scripts/install_ws-suite.sh) follows the project formerly called **WSJT-X Improved**. It builds the newest standard-layout Qt5 source release from the project's WS Suite folders on SourceForge. |
 | **Legacy WSJT-X Improved** | [install_wsjtx-improved.sh](scripts/install_wsjtx-improved.sh) looks for releases under the old project name. Use the WS Suite installer above for its successor. |
@@ -16,7 +18,6 @@ The [scripts folder](scripts/) also has install and uninstall pairs for **flrig*
 
 Download the repository using **Code → Download ZIP**, extract it, and open a terminal in the extracted `scripts` folder. Run the installer as your normal ETC user. If a build needs system packages, the script will ask for your password.
 
-Example: 
 For official WSJT-X, run:
 
 ```bash
@@ -29,7 +30,7 @@ For WS Suite, run:
 bash ./install_ws-suite.sh
 ```
 
-To **update**, rerun the same installer. Each add-on lives in its own folder under `~/Applications/`. Its configuration is under `~/.config/` and its data is under `~/.local/share/`. To **uninstall**, run the matching `uninstall_…` script from the same folder. For example, `bash ./uninstall_ws-suite.sh` removes WS Suite and its launchers and PRESERVES its settings and logs.
+To **update**, rerun the same installer. Each add-on lives in its own folder under `~/Applications/`. Its configuration is under `~/.config/` and its data is under `~/.local/share/`. To **uninstall**, run the matching `uninstall_…` script from the same folder. For example, `bash ./uninstall_ws-suite.sh` removes WS Suite and its launchers and **PRESERVES** its settings and logs.
 
 ## What I've tested on my Toughpad
 
