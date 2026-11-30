@@ -1,11 +1,45 @@
-I made these scripts along with the heavy lifting of ChatGPT so I could smoothly and painlessly install some ham radio software on a custom version of Ubuntu 22.10. Specifically, EmComm Tools Community by Gaston (KT7RUN); I am not a coder and have very limted experience with Linux.
+# ETC OS custom scripts
 
-As of April 28th, 2026, these scripts work and achieve their stated goals running on my Panasonic FZM1 Mk3 Toughpad running ETC R6. 
+I put these scripts together with help from ChatGPT to make it easier to install, uninstall, and update the ham radio software I use; specifically on my Panasonic Toughpad FZ-M1 Mk3 running EmComm Tools Community OS by Gaston, KT7RUN. For transparencies sake, I have limited Linux experience and am not a coder.
 
-All the scripts should automatically detect, grab, and install the latest version of their prospective programs. Both the install and uninstall scripts should not touch/remove any config or settings files, so updating a program to a newer version should be as simple as re-running the install script, and your settings should remain. All software is installed to ~/Applications/ and settings & config files are installed to ~/.config/ and ~/.local/
+## Which WS program do I install?
 
-Specifically for the WSJTX script, it should install alongside the (as of April 28th, 2026) default included 2.7.0 version of WSJTX on EmComm Tools Community OS, and not affect it in any way. This allows you to run two distinct versions independent of each other (they will also have their separate settings/configs and .adi log files) and, if my custom install script fails for any reason, you have the default included version of WSJTX to fall back on, untouched.
+| **Official WSJT-X** | [install_wsjtx-official.sh](scripts/install_wsjtx-official.sh) follows the WSJT-X project's latest full release. It tries the Linux AppImage first. If ETC can't load the libraries it needs, the script builds the same release from source. |
+| **WS – Digital Mode Suite** | [install_ws-suite.sh](scripts/install_ws-suite.sh) follows the project formerly called **WSJT-X Improved**. It builds the newest standard-layout Qt5 source release from the project's WS Suite folders on SourceForge. |
+| **Legacy WSJT-X Improved** | [install_wsjtx-improved.sh](scripts/install_wsjtx-improved.sh) looks for releases under the old project name. Use the WS Suite installer above for its successor. |
 
-Note: 
-- For me, as of April 28th, 2026, the following scenario happens to me while running ETC R6 on my FZM1 Mk3 Toughpad with et-radio set to "Yaesu FT-891 (DR-891)" which is the rig I use. 
-- For the version of WSJTX my script will install there is a quirk with the audio levels I have noticed but has an easy fix. If you start up my (e.g. v3.1.0) WSJTX the bottom left audio level bar will likely be too high and in the red. Somewhere around 80. To fix this, I found simply opening up the pre-installed version of WSJTX on ETC (right now it is V2.7.0) then closing that, and then opening up the one my script installs does something to fix this audio issue. As if somehow opening up ETC's pre-installed version of WSJTX sets the audio levels, and my version can pick up those settings and all is good. I don't pretend to understand why, but easy fix.
+You can keep the WSJT-X that comes with ETC and install both new programs alongside it. Use the **WSJT-X (Official)** or **WS - Digital Mode Suite** launcher to open the copy you want. Each launcher uses its own settings and data directories, so each program can keep its own configuration and ADIF logbook.
+
+The [scripts folder](scripts/) also has install and uninstall pairs for **flrig**, **GridTracker2**, **HAMRS Pro**, and **JS8Call Improved**.
+
+## Install, update, or uninstall
+
+Download the repository using **Code → Download ZIP**, extract it, and open a terminal in the extracted `scripts` folder. Run the installer as your normal ETC user. If a build needs system packages, the script will ask for your password.
+
+Example: 
+For official WSJT-X, run:
+
+```bash
+bash ./install_wsjtx-official.sh
+```
+
+For WS Suite, run:
+
+```bash
+bash ./install_ws-suite.sh
+```
+
+To **update**, rerun the same installer. Each add-on lives in its own folder under `~/Applications/`. Its configuration is under `~/.config/` and its data is under `~/.local/share/`. To **uninstall**, run the matching `uninstall_…` script from the same folder. For example, `bash ./uninstall_ws-suite.sh` removes WS Suite and its launchers and PRESERVES its settings and logs.
+
+## What I've tested on my Toughpad
+
+| Date | System | Result |
+| --- | --- | --- |
+| April 28, 2026 | ETC R6 on my FZ-M1 Mk3 | The scripts I had at the time worked on my setup. ETC included WSJT-X 2.7.0, and I could run WSJT-X Improved alongside it. |
+| November 30, 2026 | ETC R7 on my FZ-M1 | WS Suite 3.2.1 (build 261010) and official WSJT-X 3.0.2 both installed successfully. The official AppImage couldn't load its libraries on R7, so the installer built 3.0.2 from source. |
+
+The R7 results above come from the installation logs. On-air operation, CAT control, and audio with those two builds still need an on-station check.
+
+### Audio-level workaround I saw on R6
+
+On ETC R6, I had `et-radio` set to **Yaesu FT-891 (DR-891)**. When I opened WSJT-X Improved 3.1.0, the receive audio meter at the bottom left would sometimes sit around 80, in the red. What worked for me was to close Improved, open ETC's bundled WSJT-X 2.7.0, close it, and reopen Improved. The level then came back down. I don't know exactly why that helped, but I'm keeping the note here for anyone using the same setup.
